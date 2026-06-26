@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>RichGoals - Personal Finance Tracker Premium</title>
+  <meta name="description" content="Kelola keuangan pribadi Anda secara interaktif dengan RichGoals. Catat pemasukan, pengeluaran, tabungan, dan dana darurat dengan dashboard premium dan visualisasi grafik yang menawan.">
+  <meta name="keywords" content="keuangan pribadi, finance tracker, tabungan, dana darurat, catat pengeluaran, ekspor excel">
+  <meta name="author" content="RichGoals Team">
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- HEADER -->
+    <header>
+      <div class="brand-section">
+        <div class="brand-icon">
+          <i data-lucide="wallet"></i>
+        </div>
+        <div>
+          <h1 class="brand-name">RichGoals</h1>
+          <p class="brand-tagline">Track. Save. Flex.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="live-clock" class="current-time">Memuat waktu...</div>
+      </div>
+    </header>
+
+    <!-- SUMMARY CARDS GRID -->
+    <section class="summary-grid" id="summary-section">
+      <!-- Total Saldo -->
+      <div class="summary-card card-total" id="card-total-balance">
+        <div class="card-header-row">
+          <span class="card-title">Total Saldo</span>
+          <div class="card-icon"><i data-lucide="coins"></i></div>
+        </div>
+        <div class="card-value" id="val-total-balance">Rp 0</div>
+        <div class="card-percentage pct-neutral" id="pct-total-balance">
+          <i data-lucide="activity"></i> <span>Kondisi keuangan stabil</span>
+        </div>
+      </div>
+      
+      <!-- Pemasukan -->
+      <div class="summary-card card-income" id="card-total-income">
+        <div class="card-header-row">
+          <span class="card-title">Total Pemasukan</span>
+          <div class="card-icon"><i data-lucide="trending-up"></i></div>
+        </div>
+        <div class="card-value" id="val-total-income">Rp 0</div>
+        <div class="card-percentage pct-up" id="pct-total-income">
+          <i data-lucide="arrow-up-right"></i> <span>0% dari transaksi</span>
+        </div>
+      </div>
+
+      <!-- Pengeluaran -->
+      <div class="summary-card card-expense" id="card-total-expense">
+        <div class="card-header-row">
+          <span class="card-title">Total Pengeluaran</span>
+          <div class="card-icon"><i data-lucide="trending-down"></i></div>
+        </div>
+        <div class="card-value" id="val-total-expense">Rp 0</div>
+        <div class="card-percentage pct-down" id="pct-total-expense">
+          <i data-lucide="arrow-down-right"></i> <span>0% dari transaksi</span>
+        </div>
+      </div>
+
+      <!-- Tabungan -->
+      <div class="summary-card card-savings" id="card-total-savings">
+        <div class="card-header-row">
+          <span class="card-title">Tabungan</span>
+          <div class="card-icon"><i data-lucide="piggy-bank"></i></div>
+        </div>
+        <div class="card-value" id="val-total-savings">Rp 0</div>
+        <div class="card-percentage pct-neutral" id="pct-total-savings">
+          <i data-lucide="shield-check"></i> <span>Masa depan aman</span>
+        </div>
+      </div>
+
+      <!-- Dana Darurat -->
+      <div class="summary-card card-emergency" id="card-total-emergency">
+        <div class="card-header-row">
+          <span class="card-title">Dana Darurat</span>
+          <div class="card-icon"><i data-lucide="shield-alert"></i></div>
+        </div>
+        <div class="card-value" id="val-total-emergency">Rp 0</div>
+        <div class="card-percentage pct-neutral" id="pct-total-emergency">
+          <i data-lucide="life-buoy"></i> <span>Dana siaga</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <div class="dashboard-grid">
+      
+      <!-- FORM TAMBAH TRANSAKSI -->
+      <section class="section-card" id="form-section">
+        <div class="section-title-row">
+          <h2 class="section-title">
+            <i data-lucide="plus-circle"></i> Catat Transaksi Baru
+          </h2>
+        </div>
+        
+        <form id="transaction-form" autocomplete="off">
+          
+          <!-- Tipe Selector (Income, Expense, Savings, Emergency, custom) -->
+          <div class="form-group">
+            <label>Tipe Transaksi</label>
+            <div class="select-with-btn">
+              <select id="tx-type" required>
+                <option value="pemasukan">Pemasukan</option>
+                <option value="pengeluaran">Pengeluaran</option>
+                <option value="tabungan">Tabungan</option>
+                <option value="dana darurat">Dana Darurat</option>
+                <!-- Custom types loaded dynamically -->
+              </select>
+              <button type="button" class="btn-icon-add" id="btn-add-type" title="Tambah Tipe Baru">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kategori Selector -->
+          <div class="form-group">
+            <label>Kategori</label>
+            <div class="select-with-btn">
+              <select id="tx-category" required>
+                <option value="makanan">Makanan</option>
+                <option value="minuman">Minuman</option>
+                <option value="baju">Baju</option>
+                <option value="kesehatan">Kesehatan</option>
+                <option value="transportasi">Transportasi</option>
+                <option value="tagihan">Tagihan</option>
+                <!-- Custom categories loaded dynamically -->
+              </select>
+              <button type="button" class="btn-icon-add" id="btn-add-category" title="Tambah Kategori Baru">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Metode Pembayaran Selector -->
+          <div class="form-group">
+            <label>Metode Pembayaran</label>
+            <div class="select-with-btn">
+              <select id="tx-payment" required>
+                <option value="cash">💵 Cash</option>
+                <option value="qris">📱 QRIS</option>
+                <option value="bank">🏦 Bank</option>
+                <!-- Custom payment methods loaded dynamically -->
+              </select>
+              <button type="button" class="btn-icon-add" id="btn-add-payment" title="Tambah Metode Pembayaran Baru">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Form Row (Jumlah & Tanggal) -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tx-amount">Nominal Jumlah</label>
+              <div class="currency-input-wrapper">
+                <span class="currency-prefix">Rp</span>
+                <input type="text" id="tx-amount" placeholder="0" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="tx-date">Tanggal</label>
+              <input type="date" id="tx-date" required>
+            </div>
+          </div>
+
+          <!-- Catatan / Keterangan -->
+          <div class="form-group">
+            <label for="tx-note">Catatan / Keterangan</label>
+            <textarea id="tx-note" rows="2" placeholder="Contoh: Beli makan siang, Gaji bulanan, dll." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btn-submit-transaction">
+            <i data-lucide="save"></i> Simpan Transaksi
+          </button>
+        </form>
+      </section>
+
+      <!-- ANALISA & GRAFIK -->
+      <section class="section-card" id="analytics-section">
+        <div class="section-title-row">
+          <h2 class="section-title">
+            <i data-lucide="bar-chart-3"></i> Analisis Visual
+          </h2>
+          <div class="chart-tabs">
+            <button class="chart-tab-btn active" id="tab-chart-category">Kategori</button>
+            <button class="chart-tab-btn" id="tab-chart-type">Alokasi Tipe</button>
+            <button class="chart-tab-btn" id="tab-chart-payment">Pembayaran</button>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <canvas id="finance-chart"></canvas>
+          <div id="chart-empty-state" class="empty-state" style="display: none; position: absolute;">
+            <i data-lucide="pie-chart"></i>
+            <p>Masukkan transaksi untuk menampilkan grafik analisa</p>
+          </div>
+        </div>
+      </section>
+      
+    </div>
+
+    <!-- TRANSAKSI HISTORY -->
+    <section class="section-card history-section" id="history-section">
+      <div class="section-title-row">
+        <h2 class="section-title">
+          <i data-lucide="history"></i> Riwayat Transaksi
+        </h2>
+      </div>
+
+      <!-- Filters & Actions -->
+      <div class="filter-row">
+        <div class="search-wrapper">
+          <span class="search-icon"><i data-lucide="search"></i></span>
+          <input type="text" id="search-tx" placeholder="Cari catatan transaksi...">
+        </div>
+        
+        <div class="filters-group">
+          <!-- Filter Tipe -->
+          <select id="filter-type" class="filter-select">
+            <option value="">Semua Tipe</option>
+            <option value="pemasukan">Pemasukan</option>
+            <option value="pengeluaran">Pengeluaran</option>
+            <option value="tabungan">Tabungan</option>
+            <option value="dana darurat">Dana Darurat</option>
+          </select>
+          
+          <!-- Filter Kategori -->
+          <select id="filter-category" class="filter-select">
+            <option value="">Semua Kategori</option>
+            <option value="makanan">Makanan</option>
+            <option value="minuman">Minuman</option>
+            <option value="baju">Baju</option>
+            <option value="kesehatan">Kesehatan</option>
+            <option value="transportasi">Transportasi</option>
+            <option value="tagihan">Tagihan</option>
+          </select>
+          
+          <!-- Filter Pembayaran -->
+          <select id="filter-payment" class="filter-select">
+            <option value="">Semua Pembayaran</option>
+            <option value="cash">💵 Cash</option>
+            <option value="qris">📱 QRIS</option>
+            <option value="bank">🏦 Bank</option>
+          </select>
+
+          <!-- Download Buttons -->
+          <button class="btn-export" id="btn-export-excel" title="Download Excel Sheet">
+            <i data-lucide="download"></i> Unduh Excel
+          </button>
+          
+          <button class="btn-secondary" id="btn-backup-json" title="Backup/Restore JSON" style="padding: 0 1rem; height: 42px;">
+            <i data-lucide="database"></i> Backup
+          </button>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-wrapper">
+        <table id="transactions-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Tipe</th>
+              <th>Kategori</th>
+              <th>Catatan</th>
+              <th>Pembayaran</th>
+              <th>Jumlah</th>
+              <th style="width: 100px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-body">
+            <!-- Loaded dynamically from LocalStorage -->
+          </tbody>
+        </table>
+        
+        <div id="table-empty-state" class="empty-state" style="display: none;">
+          <i data-lucide="folder-open"></i>
+          <p>Belum ada catatan transaksi yang sesuai</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTES KEANUGAN -->
+    <section class="quotes-section" id="quotes-section">
+      <div class="quotes-background-glow"></div>
+      <div class="quote-icon">
+        <i data-lucide="quote"></i>
+      </div>
+      <div class="quote-container">
+        <p class="quote-text" id="quote-display-text">"Mengatur keuangan bukanlah tentang membatasi diri Anda, melainkan tentang membebaskan masa depan Anda."</p>
+        <span class="quote-author" id="quote-display-author">Warren Buffett</span>
+      </div>
+      <div class="quote-controls" id="quote-dots-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <p>&copy; 2026 RichGoals. Track. Save. Flex.</p>
+    </footer>
+
+  </div>
+
+  <!-- TOAST ALERTS CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- MODAL: ADD TYPE -->
+  <div class="modal-overlay" id="modal-type-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Tambah Tipe Transaksi</h3>
+        <button type="button" class="btn-close-modal" id="modal-type-close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="new-type-name">Nama Tipe Baru</label>
+          <input type="text" id="new-type-name" placeholder="Contoh: Investasi, Hutang, Hibah">
+        </div>
+        <div class="form-group" style="margin-top: 1rem;">
+          <label>Aliran Dana</label>
+          <div class="type-selector-segment" style="grid-template-columns: 1fr 1fr;">
+            <input type="radio" name="new-type-behavior" id="behavior-inflow" class="segment-item" value="inflow">
+            <label for="behavior-inflow" class="segment-label">Menambah Saldo (+)</label>
+            
+            <input type="radio" name="new-type-behavior" id="behavior-outflow" class="segment-item" value="outflow" checked>
+            <label for="behavior-outflow" class="segment-label">Mengurangi Saldo (-)</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-type-btn-cancel">Batal</button>
+        <button class="btn-primary" id="modal-type-btn-save" style="width: auto;">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CATEGORY -->
+  <div class="modal-overlay" id="modal-category-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Tambah Kategori Baru</h3>
+        <button type="button" class="btn-close-modal" id="modal-category-close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="new-category-name">Nama Kategori Baru</label>
+          <input type="text" id="new-category-name" placeholder="Contoh: Hobi, Hiburan, Investasi">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-category-btn-cancel">Batal</button>
+        <button class="btn-primary" id="modal-category-btn-save" style="width: auto;">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD PAYMENT METHOD -->
+  <div class="modal-overlay" id="modal-payment-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Tambah Metode Pembayaran</h3>
+        <button type="button" class="btn-close-modal" id="modal-payment-close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="new-payment-name">Nama Metode Pembayaran Baru</label>
+          <input type="text" id="new-payment-name" placeholder="Contoh: GoPay, ShopeePay, CC BCA">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-payment-btn-cancel">Batal</button>
+        <button class="btn-primary" id="modal-payment-btn-save" style="width: auto;">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT TRANSACTION -->
+  <div class="modal-overlay" id="modal-edit-overlay">
+    <div class="modal-content" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Transaksi</h3>
+        <button type="button" class="btn-close-modal" id="modal-edit-close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-transaction-form">
+          <input type="hidden" id="edit-tx-id">
+          
+          <div class="form-group">
+            <label for="edit-tx-type">Tipe Transaksi</label>
+            <select id="edit-tx-type" required>
+              <option value="pemasukan">Pemasukan</option>
+              <option value="pengeluaran">Pengeluaran</option>
+              <option value="tabungan">Tabungan</option>
+              <option value="dana darurat">Dana Darurat</option>
+              <!-- Loaded dynamically -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-tx-category">Kategori</label>
+            <select id="edit-tx-category" required>
+              <option value="makanan">Makanan</option>
+              <option value="minuman">Minuman</option>
+              <option value="baju">Baju</option>
+              <option value="kesehatan">Kesehatan</option>
+              <option value="transportasi">Transportasi</option>
+              <option value="tagihan">Tagihan</option>
+              <!-- Loaded dynamically -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-tx-payment">Metode Pembayaran</label>
+            <select id="edit-tx-payment" required>
+              <option value="cash">💵 Cash</option>
+              <option value="qris">📱 QRIS</option>
+              <option value="bank">🏦 Bank</option>
+              <!-- Loaded dynamically -->
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edit-tx-amount">Nominal Jumlah</label>
+              <div class="currency-input-wrapper">
+                <span class="currency-prefix">Rp</span>
+                <input type="text" id="edit-tx-amount" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="edit-tx-date">Tanggal</label>
+              <input type="date" id="edit-tx-date" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-tx-note">Catatan / Keterangan</label>
+            <textarea id="edit-tx-note" rows="2" required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-edit-btn-cancel">Batal</button>
+        <button class="btn-primary" id="modal-edit-btn-save" style="width: auto;">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BACKUP JSON -->
+  <div class="modal-overlay" id="modal-backup-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Backup & Pulihkan Data</h3>
+        <button type="button" class="btn-close-modal" id="modal-backup-close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 1rem;">
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">
+          Unduh seluruh data transaksi, tipe, dan kategori ke file JSON untuk cadangan, atau impor dari file JSON sebelumnya.
+        </p>
+        
+        <button class="btn-primary" id="btn-download-json-file" style="margin-top: 0.5rem;">
+          <i data-lucide="upload-cloud"></i> Unduh File JSON Backup
+        </button>
+
+        <div style="border-top: 1px solid var(--glass-border); padding-top: 1rem; margin-top: 0.5rem;">
+          <label style="margin-bottom: 0.5rem; display: block;">Impor Data dari JSON</label>
+          <input type="file" id="import-json-file" accept=".json" style="padding: 0.5rem; font-size: 0.8rem;">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-backup-btn-close" style="width: 100%;">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Libraries CDN dependencies -->
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SheetJS / XLSX -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  
+  <!-- App logic -->
+  <script src="app.js"></script>
+</body>
+</html>
